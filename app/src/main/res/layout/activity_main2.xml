@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#81D5D5">
+
+    <RelativeLayout
+        android:id="@+id/layout_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="65dp"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:elevation="10dp"
+        android:paddingHorizontal="20dp">
+
+        <ImageView
+            android:id="@+id/nav_home"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/home"
+            app:tint="#4CAF50"/>
+
+        <ImageView
+            android:id="@+id/nav_notif"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/nav_home"
+            android:layout_marginStart="35dp"
+            android:src="@drawable/bell"
+            app:tint="#4CAF50"/>
+
+        <ImageView
+            android:id="@+id/nav_cart"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/nav_notif"
+            android:layout_marginStart="35dp"
+            android:src="@drawable/cart"
+            app:tint="#4CAF50"/>
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_active_tab"
+            android:paddingHorizontal="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="6dp"
+                android:text="Profile"
+                android:textColor="#FFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/layout_bottom_nav"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="10dp">
+
+            <RelativeLayout
+                android:id="@+id/layout_top_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp">
+
+                <ImageButton
+                    android:id="@+id/btn_back"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentStart="true"
+                    android:background="@drawable/bg_button"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/backk"
+                    app:tint="#4CAF50"/>
+
+                <ImageButton
+                    android:id="@+id/btnEdit"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentEnd="true"
+                    android:background="@drawable/bg_button"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/pen"
+                    app:tint="#4CAF50"/>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/layout_profile_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/layout_top_bar"
+                android:gravity="center_horizontal">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/img_profile"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_centerHorizontal="true"
+                    android:padding="3dp"
+                    android:src="@drawable/me"
+                    app:strokeColor="#B2DFDB"
+                    app:strokeWidth="2dp" />
+
+                <RatingBar
+                    android:id="@+id/rating_bar"
+                    style="?android:attr/ratingBarStyleSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/img_profile"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="6dp"
+                    android:numStars="5"
+                    android:progressTint="#FFD700"
+                    android:rating="5" />
+
+                <TextView
+                    android:id="@+id/txt_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/rating_bar"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="4dp"
+                    android:text="Aziz Matar"
+                    android:textColor="#333333"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_location"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/txt_name"
+                    android:layout_centerHorizontal="true"
+                    android:text="GAZA, PAL"
+                    android:textColor="#888888"
+                    android:textSize="13sp" />
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/layout_stats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/layout_profile_header"
+                android:layout_marginTop="15dp"
+                android:paddingHorizontal="15dp">
+
+                <RelativeLayout
+                    android:id="@+id/card_orders"
+                    android:layout_width="100dp"
+                    android:layout_height="85dp"
+                    android:layout_centerHorizontal="true"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center">
+                    <TextView android:id="@+id/t1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Orders" android:textColor="#FFFFFF" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/t1" android:text="10" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/card_balance"
+                    android:layout_width="100dp"
+                    android:layout_height="85dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_toStartOf="@id/card_orders"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center">
+                    <TextView android:id="@+id/t2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Balance" android:textColor="#FFFFFF" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/t2" android:text="00.00" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/card_spent"
+                    android:layout_width="100dp"
+                    android:layout_height="85dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_toEndOf="@id/card_orders"
+                    android:background="@drawable/bg_card"
+                    android:gravity="center">
+                    <TextView android:id="@+id/t3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Spent" android:textColor="#FFFFFF" android:textSize="11sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/t3" android:text="000.0" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/layout_menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/layout_stats"
+                android:layout_marginTop="15dp"
+                android:paddingHorizontal="20dp">
+
+                <RelativeLayout android:id="@+id/item1" android:layout_width="match_parent" android:layout_height="45dp">
+                    <ImageView android:id="@+id/icon1" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:src="@drawable/person" app:tint="#4CAF50" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_toEndOf="@id/icon1" android:layout_centerVertical="true" android:text="Personal Information" android:textColor="#555" android:textSize="14sp" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@drawable/next" />
+                </RelativeLayout>
+
+                <RelativeLayout android:id="@+id/item2" android:layout_width="match_parent" android:layout_height="45dp" android:layout_below="@id/item1">
+                    <ImageView android:id="@+id/icon2" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:src="@drawable/cart" app:tint="#4CAF50" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_toEndOf="@id/icon2" android:layout_centerVertical="true" android:text="Your Order" android:textColor="#555" android:textSize="14sp" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@drawable/next" />
+                </RelativeLayout>
+
+                <RelativeLayout android:id="@+id/item3" android:layout_width="match_parent" android:layout_height="45dp" android:layout_below="@id/item2">
+                    <ImageView android:id="@+id/icon3" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:src="@android:drawable/btn_star" app:tint="#4CAF50" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_toEndOf="@id/icon3" android:layout_centerVertical="true" android:text="Your Favourites" android:textColor="#555" android:textSize="14sp" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@drawable/next" />
+                </RelativeLayout>
+
+                <RelativeLayout android:id="@+id/item4" android:layout_width="match_parent" android:layout_height="45dp" android:layout_below="@id/item3">
+                    <ImageView android:id="@+id/icon4" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:src="@drawable/payment" app:tint="#4CAF50" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_toEndOf="@id/icon4" android:layout_centerVertical="true" android:text="Payment" android:textColor="#555" android:textSize="14sp" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@drawable/next" />
+                </RelativeLayout>
+
+                <RelativeLayout android:id="@+id/item5" android:layout_width="match_parent" android:layout_height="45dp" android:layout_below="@id/item4">
+                    <ImageView android:id="@+id/icon5" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:src="@android:drawable/btn_star" app:tint="#4CAF50" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_toEndOf="@id/icon5" android:layout_centerVertical="true" android:text="Recommended Shops" android:textColor="#555" android:textSize="14sp" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@drawable/next" />
+                </RelativeLayout>
+
+                <RelativeLayout android:id="@+id/item6" android:layout_width="match_parent" android:layout_height="45dp" android:layout_below="@id/item5">
+                    <ImageView android:id="@+id/icon6" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:src="@android:drawable/ic_menu_mylocation" app:tint="#39733B" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_toEndOf="@id/icon6" android:layout_centerVertical="true" android:text="Nearest Shop" android:textColor="#555" android:textSize="14sp" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:src="@drawable/next" />
+                </RelativeLayout>
+
+                <RelativeLayout android:id="@+id/item_logout" android:layout_width="match_parent" android:layout_height="45dp" android:layout_below="@id/item6">
+                    <ImageView android:id="@+id/icon_log" android:layout_width="20dp" android:layout_height="20dp" android:layout_centerVertical="true" android:src="@android:drawable/ic_lock_power_off" app:tint="#888" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15dp" android:layout_toEndOf="@id/icon_log" android:layout_centerVertical="true" android:text="Logout" android:textColor="#555" android:textSize="14sp" />
+                </RelativeLayout>
+            </RelativeLayout>
+        </RelativeLayout>
+    </ScrollView>
+</RelativeLayout>
